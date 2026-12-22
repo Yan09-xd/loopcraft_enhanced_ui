@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loopcraft: Everyday things, beautifully made</title>
+<meta name="description" content="Considered essentials for home and wardrobe, delivered to your door.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iMTAiIGZpbGw9IiMxMTE4MjciLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSI1IiBmaWxsPSIjRjQzRjVFIi8+PC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      colors: {
+        bg: '#FFFFFF',
+        ink: '#111827',
+        muted: '#5d626c',
+        line: '#e2e3e5',
+        accent: '#F43F5E',
+      },
+      boxShadow: {
+        soft: '0 10px 30px -12px rgba(17, 24, 39, 0.08)',
+        lift: '0 22px 44px -18px rgba(17, 24, 39, 0.16)',
+        modal: '0 32px 64px -20px rgba(17, 24, 39, 0.28)',
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #111827;
+    --muted: #5d626c;
+    --line: #e2e3e5;
+    --acc2: #F43F5E;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+  /* Scroll reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* FAQ accordion smooth styling */
+  .faq-item details summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item details[open] .faq-plus {
+    transform: rotate(45deg);
+    color: var(--acc2);
+  }
+  .faq-plus {
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+  /* Custom subtle ambient hero gradient */
+  .hero-ambient {
+    background:
+      radial-gradient(circle at 82% 24%, rgba(244, 63, 94, 0.09) 0%, transparent 45%),
+      radial-gradient(circle at 12% 80%, rgba(17, 24, 39, 0.04) 0%, transparent 40%),
+      #FFFFFF;
+  }
+  /* Floating badge animation */
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  .animate-float {
+    animation: floatSlow 5s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: floatSlow 5.5s ease-in-out 1.4s infinite;
+  }
+  /* Active nav link indicator */
+  .nav-link[aria-current="true"] {
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .animate-float, .animate-float-delayed { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-rose-100 selection:text-ink" data-site="loopcraft">
+
+<!-- Skip Link -->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-ink focus:text-white focus:px-4 focus:py-2.5 focus:rounded-xl focus:font-semibold">
+  Skip to content
+</a>
+
+<!-- Announcement Bar -->
+<div class="bg-ink text-white text-center text-xs sm:text-sm font-semibold py-2.5 px-4 tracking-wide">
+  <span class="inline-flex items-center gap-2">
+    <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+    Winter edit is live: new arrivals every week
+  </span>
+</div>
+
+<!-- Sticky Frosted Glass Header -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-line/80 transition-shadow duration-200" id="site-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a href="#home" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-ink group" aria-label="Loopcraft home">
+      <span class="w-8 h-8 rounded-xl bg-ink flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+      </span>
+      <span>Loopcraft</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-1" aria-label="Main">
+      <a href="#shop" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-muted hover:text-ink hover:bg-gray-100 transition-colors">Shop</a>
+      <a href="#about" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-muted hover:text-ink hover:bg-gray-100 transition-colors">Our story</a>
+      <a href="#shipping" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-muted hover:text-ink hover:bg-gray-100 transition-colors">Shipping</a>
+      <a href="#contact" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-muted hover:text-ink hover:bg-gray-100 transition-colors">Contact</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <a href="#shop" class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-xl bg-ink text-white text-sm font-bold hover:bg-gray-800 transition-all hover:-translate-y-0.5 shadow-sm">
+        Shop now
+      </a>
+
+      <!-- Cart Button -->
+      <button type="button" data-open-cart aria-label="Open cart" class="relative inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-full border border-line bg-white text-ink font-bold text-sm hover:border-ink/40 hover:bg-gray-50 transition-all">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1 13H6z M9 8V6a3 3 0 016 0v2"/>
+        </svg>
+        <span class="cart-count inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-white text-[11px] font-extrabold leading-none">0</span>
+      </button>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-line bg-white text-ink hover:bg-gray-50">
+        <svg id="nav-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="nav-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-nav" class="hidden md:hidden border-t border-line bg-white px-4 pt-3 pb-5 shadow-lg">
+    <nav class="flex flex-col gap-1" aria-label="Mobile">
+      <a href="#shop" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-ink hover:bg-gray-100">Shop</a>
+      <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-ink hover:bg-gray-100">Our story</a>
+      <a href="#shipping" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-ink hover:bg-gray-100">Shipping</a>
+      <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-ink hover:bg-gray-100">Contact</a>
+      <a href="#shop" class="mobile-nav-link mt-2 inline-flex items-center justify-center h-12 rounded-xl bg-ink text-white font-bold">Shop now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero Section -->
+  <section id="home" class="hero-ambient pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden border-b border-line/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-6 order-2 lg:order-2 reveal is-visible">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-100 text-ink text-xs font-bold uppercase tracking-wider mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+            Shop online
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-ink mb-5">
+            Everything you love, one cart away.
+          </h1>
+          <p class="text-lg sm:text-xl text-muted max-w-xl leading-relaxed mb-8">
+            Fast checkout, tracked delivery and returns that are easy to start. A smaller, better edit of home goods and everyday essentials.
+          </p>
+          <div class="flex flex-wrap gap-3.5 mb-9">
+            <a href="#shop" class="inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-xl bg-ink text-white font-bold text-base hover:bg-gray-800 transition-all hover:-translate-y-0.5 shadow-soft">
+              Shop now
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#about" class="inline-flex items-center justify-center h-12 px-7 rounded-xl border-2 border-ink text-ink font-bold text-base hover:bg-ink hover:text-white transition-all">
+              Our story
+            </a>
+          </div>
+          <ul class="flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-muted">
+            <li class="flex items-center gap-2">
+              <svg class="text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+              Fast delivery
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+              Simple returns
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+              Secure checkout
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Visual Frame -->
+        <div class="lg:col-span-6 order-1 lg:order-1 relative reveal is-visible">
+          <div class="relative rounded-3xl bg-gray-100/80 border border-line/70 p-4 sm:p-6 shadow-soft">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgNDIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNob3BwaW5nIGJhZywgdGFnIGFuZCBnaWZ0IHRpbGVzIj48cmVjdCB3aWR0aD0iNTIwIiBoZWlnaHQ9IjQyMCIgcng9IjI4IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNTAiIHk9IjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCIgcng9IjI0IiBmaWxsPSIjMTExODI3Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDExMCkgc2NhbGUoNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUgOGgxNGwtMSAxM0g2eiBNOSA4VjZhMyAzIDAgMDE2IDB2MiIvPjwvZz48cmVjdCB4PSIyNzAiIHk9IjExMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNDAiIHJ4PSIyNCIgZmlsbD0iI0Y0M0Y1RSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzMCAxMjApIHNjYWxlKDMuMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJWM2g5bDkgOS05IDl6IE03LjUgNy41aC4wMSIvPjwvZz48cmVjdCB4PSIyNzAiIHk9IjI2NiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI5NCIgcng9IjI0IiBmaWxsPSIjMTExODI3Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM4IDI3OCkgc2NhbGUoMi42KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCAxMGgxNnYxMEg0eiBNMyA3aDE4djNIM3ogTTEyIDd2MTMgTTEyIDdjLTItNC02LTMtNSAwIE0xMiA3YzItNCA2LTMgNSAwIi8+PC9nPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjM1MiIgcj0iMjYiIGZpbGw9IiNGRkZGRkYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIzNTIiIHI9IjkiIGZpbGw9IiMxMTE4MjciLz48L3N2Zz4=" alt="Shopping bag, tag and gift tiles" class="w-full h-auto rounded-2xl shadow-sm" width="520" height="420">
+            
+            <!-- Floating Badge 1 -->
+            <div class="animate-float hidden sm:flex items-center gap-2.5 bg-white/95 backdrop-blur-sm border border-line rounded-2xl px-4 py-2.5 shadow-lift absolute -top-4 -right-3">
+              <span class="w-8 h-8 rounded-xl bg-rose-50 text-accent flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h14v10H1z M15 9h4l3 3v4h-7z M5.5 19a2 2 0 100-4 2 2 0 000 4z M18.5 19a2 2 0 100-4 2 2 0 000 4z"/></svg>
+              </span>
+              <div class="text-xs leading-tight">
+                <div class="font-extrabold text-ink">Free shipping</div>
+                <div class="text-muted">On orders over $75</div>
+              </div>
+            </div>
+
+            <!-- Floating Badge 2 -->
+            <div class="animate-float-delayed hidden sm:flex items-center gap-2.5 bg-white/95 backdrop-blur-sm border border-line rounded-2xl px-4 py-2.5 shadow-lift absolute -bottom-4 -left-3">
+              <span class="w-8 h-8 rounded-xl bg-gray-100 text-ink flex items-center justify-center font-extrabold text-sm">
+                ★
+              </span>
+              <div class="text-xs leading-tight">
+                <div class="font-extrabold text-ink">4.9 / 5.0 avg rating</div>
+                <div class="text-muted">From 1,200+ happy homes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section class="py-20 lg:py-24" id="shop">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 reveal">
+        <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2.5">Shop</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-3">Shop the collection</h2>
+        <p class="text-base sm:text-lg text-muted">Sample products and prices for demonstration. Click any item to quick view.</p>
+      </div>
+
+      <div id="shop-filter-group">
+        <!-- Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-9 reveal">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            <button type="button" data-cat="all" aria-pressed="true" class="chip h-10 px-5 rounded-full text-sm font-semibold border border-ink bg-ink text-white transition-all">All</button>
+            <button type="button" data-cat="home" aria-pressed="false" class="chip h-10 px-5 rounded-full text-sm font-semibold border border-line bg-white text-ink hover:border-ink/50 transition-all">Home</button>
+            <button type="button" data-cat="bags" aria-pressed="false" class="chip h-10 px-5 rounded-full text-sm font-semibold border border-line bg-white text-ink hover:border-ink/50 transition-all">Bags</button>
+            <button type="button" data-cat="everyday" aria-pressed="false" class="chip h-10 px-5 rounded-full text-sm font-semibold border border-line bg-white text-ink hover:border-ink/50 transition-all">Everyday</button>
+            <button type="button" data-cat="stationery" aria-pressed="false" class="chip h-10 px-5 rounded-full text-sm font-semibold border border-line bg-white text-ink hover:border-ink/50 transition-all">Stationery</button>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <label class="sr-only" for="ps">Search products</label>
+            <input id="ps" type="search" data-search placeholder="Search products..." class="w-full h-11 pl-11 pr-4 rounded-full border border-line bg-white text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink transition-all">
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+          <!-- Product 1 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p1" data-name="Everyday tote" data-price="48" data-cat="bags" data-cat-label="Bags" data-desc="Recycled canvas with an inside pocket." data-text="Everyday tote Recycled canvas with an inside pocket.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InRvdGUiPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiByeD0iMCIgZmlsbD0iI0Q5Nzc1NyIvPjxwYXRoIGQ9Ik0xMzAgMTYwaDE0MGwxMiAxOTBIMTE4eiIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0xNjUgMTYwdi0zMGEzNSAzNSAwIDAxNzAgMHYzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxNzAiIHk9IjIzMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI0Q5Nzc1NyIgZmlsbC1vcGFjaXR5PSIuMzUiLz48L3N2Zz4=" alt="Everyday tote illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Bags</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Everyday tote</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Recycled canvas with an inside pocket.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$48</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p2" data-name="Stoneware mug" data-price="24" data-cat="home" data-cat-label="Home" data-desc="Hand-glazed and dishwasher safe." data-text="Stoneware mug Hand-glazed and dishwasher safe.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Im11ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIHJ4PSIwIiBmaWxsPSIjNkI4RjcxIi8+PHJlY3QgeD0iMTIwIiB5PSIxNTAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTcwIiByeD0iMjIiIGZpbGw9IiNGRkZGRkYiLz48cGF0aCBkPSJNMjYwIDE5MGgyMmEzNCAzNCAwIDAxMCA2OGgtMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxNiIvPjxyZWN0IHg9IjEyMCIgeT0iMTUwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjI2IiByeD0iMTAiIGZpbGw9IiMxMTE4MjciIGZpbGwtb3BhY2l0eT0iLjE1Ii8+PC9zdmc+" alt="Stoneware mug illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Home</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Stoneware mug</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Hand-glazed and dishwasher safe.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$24</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p3" data-name="Soy candle" data-price="28" data-cat="home" data-cat-label="Home" data-desc="Slow-burning with a clean, woody scent." data-text="Soy candle Slow-burning with a clean, woody scent.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImNhbmRsZSI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIHJ4PSIwIiBmaWxsPSIjRThCMDRCIi8+PHJlY3QgeD0iMTMwIiB5PSIxOTAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTUwIiByeD0iMTgiIGZpbGw9IiNGRkZGRkYiLz48cmVjdCB4PSIxOTAiIHk9IjE1MCIgd2lkdGg9IjQiIGhlaWdodD0iNDAiIGZpbGw9IiNGRkZGRkYiLz48cGF0aCBkPSJNMTkyIDExMmMtMTggMTgtMTQgMzIgMCAzOCAxNC02IDE4LTIwIDAtMzh6IiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iMTUwIiB5PSIyMzUiIHdpZHRoPSIxMDAiIGhlaWdodD0iNTAiIHJ4PSI4IiBmaWxsPSIjRThCMDRCIiBmaWxsLW9wYWNpdHk9Ii4zNSIvPjwvc3ZnPg==" alt="Soy candle illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Home</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Soy candle</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Slow-burning with a clean, woody scent.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$28</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p4" data-name="Linen notebook" data-price="18" data-cat="stationery" data-cat-label="Stationery" data-desc="Lay-flat pages in a linen cover." data-text="Linen notebook Lay-flat pages in a linen cover.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Im5vdGVib29rIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgcng9IjAiIGZpbGw9IiM0QzZBOTIiLz48cmVjdCB4PSIxMjUiIHk9Ijk1IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjIxMCIgcng9IjE0IiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iMTI1IiB5PSI5NSIgd2lkdGg9IjI2IiBoZWlnaHQ9IjIxMCIgcng9IjEwIiBmaWxsPSIjMTExODI3IiBmaWxsLW9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjE3NSIgeT0iMTQwIiB3aWR0aD0iODAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNEM2QTkyIiBmaWxsLW9wYWNpdHk9Ii41Ii8+PHJlY3QgeD0iMTc1IiB5PSIxNjUiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiM0QzZBOTIiIGZpbGwtb3BhY2l0eT0iLjUiLz48L3N2Zz4=" alt="Linen notebook illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Stationery</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Linen notebook</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Lay-flat pages in a linen cover.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$18</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p5" data-name="Steel bottle" data-price="32" data-cat="everyday" data-cat-label="Everyday" data-desc="Keeps drinks cold for a day." data-text="Steel bottle Keeps drinks cold for a day.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImJvdHRsZSI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIHJ4PSIwIiBmaWxsPSIjQjU1ODZCIi8+PHJlY3QgeD0iMTcwIiB5PSI5MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiNGRkZGRkYiLz48cmVjdCB4PSIxNDAiIHk9IjEyNSIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyMTAiIHJ4PSI0MCIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9IjE2MCIgeT0iMjAwIiB3aWR0aD0iODAiIGhlaWdodD0iNjAiIHJ4PSIxMCIgZmlsbD0iI0I1NTg2QiIgZmlsbC1vcGFjaXR5PSIuMzUiLz48L3N2Zz4=" alt="Steel bottle illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Everyday</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Steel bottle</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Keeps drinks cold for a day.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$32</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p6" data-name="Ceramic planter" data-price="36" data-cat="home" data-cat-label="Home" data-desc="Drainage hole and matching saucer." data-text="Ceramic planter Drainage hole and matching saucer.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InBsYW50Ij48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgcng9IjAiIGZpbGw9IiM3QTZDNUQiLz48cGF0aCBkPSJNMjAwIDIyMGMtNjAtMTAtNzAtNzAtNTAtMTAwIDQwIDEwIDYwIDQwIDUwIDEwMHpNMjAwIDIyMGM2MC0xMCA3MC03MCA1MC0xMDAtNDAgMTAtNjAgNDAtNTAgMTAweiIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0xMzUgMjMwaDEzMGwtMTYgMTAwaC05OHoiIGZpbGw9IiNGRkZGRkYiLz48L3N2Zz4=" alt="Ceramic planter illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Home</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Ceramic planter</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Drainage hole and matching saucer.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$36</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 7 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p7" data-name="Linen cushion" data-price="42" data-cat="home" data-cat-label="Home" data-desc="Soft, washed linen with a zip cover." data-text="Linen cushion Soft, washed linen with a zip cover.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImN1c2hpb24iPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiByeD0iMCIgZmlsbD0iIzNEOEY4QSIvPjxyZWN0IHg9IjExMCIgeT0iMTIwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE2MCIgcng9IjM2IiBmaWxsPSIjRkZGRkZGIi8+PHBhdGggZD0iTTEzMCAxNDBsMTQwIDEyME0yNzAgMTQwTDEzMCAyNjAiIHN0cm9rZT0iIzNEOEY4QSIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9zdmc+" alt="Linen cushion illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Home</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Linen cushion</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Soft, washed linen with a zip cover.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$42</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 8 -->
+          <article class="product group bg-white rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal" data-id="p8" data-name="Table lamp" data-price="89" data-cat="home" data-cat-label="Home" data-desc="Warm light and a braided cable." data-text="Table lamp Warm light and a braided cable.">
+            <button type="button" data-quickview class="relative overflow-hidden bg-gray-100 text-left focus:outline-none">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImxhbXAiPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiByeD0iMCIgZmlsbD0iI0M0ODgzRiIvPjxwYXRoIGQ9Ik0xNDAgMTkwbDMwLTgwaDYwbDMwIDgweiIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9IjE5NSIgeT0iMTkwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTEwIiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iMTUwIiB5PSIzMDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" alt="Table lamp illustration" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">Quick view</span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-2.5">Home</span>
+              <h3 class="text-lg font-extrabold text-ink leading-snug mb-1">
+                <button type="button" data-quickview class="hover:text-accent transition-colors text-left">Table lamp</button>
+              </h3>
+              <p class="text-sm text-muted mb-5">Warm light and a braided cable.</p>
+              <div class="mt-auto flex items-center justify-between pt-3 border-t border-line/60">
+                <span class="text-lg font-extrabold text-ink">$89</span>
+                <button type="button" data-add class="h-9 px-4 rounded-xl bg-ink text-white text-xs font-bold hover:bg-accent transition-colors">Add to cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="empty-state" class="hidden py-16 text-center text-muted font-medium">
+          No products match your search.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seasonal Banner -->
+  <section aria-label="Seasonal banner" class="relative overflow-hidden border-y border-line/70">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDQyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDb2xvdXJmdWwgY2lyY2xlcyI+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNDIwIiByeD0iMCIgZmlsbD0iI2ZkZTJlNyIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjIxMCIgcj0iODAiIGZpbGw9IiNEOTc3NTciIGZpbGwtb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMzcwIiBjeT0iMjEwIiByPSIxMDAiIGZpbGw9IiM2QjhGNzEiIGZpbGwtb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iNTkwIiBjeT0iMjEwIiByPSI4MCIgZmlsbD0iI0U4QjA0QiIgZmlsbC1vcGFjaXR5PSIuODUiLz48Y2lyY2xlIGN4PSI4MTAiIGN5PSIyMTAiIHI9IjEwMCIgZmlsbD0iIzRDNkE5MiIgZmlsbC1vcGFjaXR5PSIuODUiLz48Y2lyY2xlIGN4PSIxMDMwIiBjeT0iMjEwIiByPSI4MCIgZmlsbD0iI0I1NTg2QiIgZmlsbC1vcGFjaXR5PSIuODUiLz48L3N2Zz4=" alt="" class="w-full h-48 sm:h-64 object-cover" loading="lazy">
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/30 via-transparent to-ink/30 flex items-center justify-center p-4">
+      <div class="bg-white/92 backdrop-blur-md border border-white/60 rounded-2xl px-6 py-4 text-center shadow-lift">
+        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-accent">Seasonal Edit</p>
+        <p class="text-lg sm:text-2xl font-extrabold text-ink">Thoughtful pieces for slower winter days</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Loopcraft -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2.5">Why Loopcraft</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Shop with confidence</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white border border-line rounded-2xl p-7 hover:shadow-soft transition-shadow reveal">
+          <div class="w-12 h-12 rounded-xl bg-gray-100 text-ink flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h14v10H1z M15 9h4l3 3v4h-7z M5.5 19a2 2 0 100-4 2 2 0 000 4z M18.5 19a2 2 0 100-4 2 2 0 000 4z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Fast delivery</h3>
+          <p class="text-sm text-muted">Tracked to your door.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-7 hover:shadow-soft transition-shadow reveal">
+          <div class="w-12 h-12 rounded-xl bg-gray-100 text-ink flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Simple returns</h3>
+          <p class="text-sm text-muted">Changed your mind? Send it back.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-7 hover:shadow-soft transition-shadow reveal">
+          <div class="w-12 h-12 rounded-xl bg-gray-100 text-ink flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5z M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Secure checkout</h3>
+          <p class="text-sm text-muted">Cards, wallets and more.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-7 hover:shadow-soft transition-shadow reveal">
+          <div class="w-12 h-12 rounded-xl bg-gray-100 text-ink flex items-center justify-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z M3 7h18v3H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Gift ready</h3>
+          <p class="text-sm text-muted">Wrapping and a handwritten note.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="py-20 lg:py-24 bg-gray-100/70 border-y border-line/70" id="about">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="reveal">
+          <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2.5">Our story</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-4">Made to be kept</h2>
+          <p class="text-base sm:text-lg text-muted leading-relaxed mb-6">
+            We started Loopcraft to make buying less, and better, easier. We work with small makers and honest materials, and every piece is chosen to be used daily and last for years.
+          </p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 font-semibold text-ink">
+              <svg class="text-accent mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+              <span>Small-batch and responsibly made</span>
+            </li>
+            <li class="flex items-start gap-3 font-semibold text-ink">
+              <svg class="text-accent mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+              <span>Repairable and refillable where possible</span>
+            </li>
+            <li class="flex items-start gap-3 font-semibold text-ink">
+              <svg class="text-accent mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+              <span>Plastic-free packaging</span>
+            </li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNoZWx2ZXMgb2YgaGFuZG1hZGUgZ29vZHMiPjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiByeD0iMjgiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI2MCIgeT0iMTIwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iIzExMTgyNyIvPjxyZWN0IHg9IjYwIiB5PSIyNjAiIHdpZHRoPSI1MjAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjMTExODI3Ii8+PHJlY3QgeD0iOTAiIHk9IjYyIiB3aWR0aD0iNzAiIGhlaWdodD0iNTgiIHJ4PSIxMCIgZmlsbD0iI0Q5Nzc1NyIvPjxyZWN0IHg9Ijk4IiB5PSIxOTAiIHdpZHRoPSI1NCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNFOEIwNEIiLz48cmVjdCB4PSIxOTAiIHk9IjUwIiB3aWR0aD0iNzAiIGhlaWdodD0iNzAiIHJ4PSIxMCIgZmlsbD0iIzZCOEY3MSIvPjxyZWN0IHg9IjE5OCIgeT0iMTgwIiB3aWR0aD0iNTQiIGhlaWdodD0iODAiIHJ4PSIyNyIgZmlsbD0iIzRDNkE5MiIvPjxyZWN0IHg9IjI5MCIgeT0iNjIiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1OCIgcng9IjEwIiBmaWxsPSIjRThCMDRCIi8+PHJlY3QgeD0iMjk4IiB5PSIxOTAiIHdpZHRoPSI1NCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNCNTU4NkIiLz48cmVjdCB4PSIzOTAiIHk9IjUwIiB3aWR0aD0iNzAiIGhlaWdodD0iNzAiIHJ4PSIxMCIgZmlsbD0iIzRDNkE5MiIvPjxyZWN0IHg9IjM5OCIgeT0iMTgwIiB3aWR0aD0iNTQiIGhlaWdodD0iODAiIHJ4PSIyNyIgZmlsbD0iIzdBNkM1RCIvPjxyZWN0IHg9IjQ5MCIgeT0iNjIiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1OCIgcng9IjEwIiBmaWxsPSIjQjU1ODZCIi8+PHJlY3QgeD0iNDk4IiB5PSIxOTAiIHdpZHRoPSI1NCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiMzRDhGOEEiLz48cmVjdCB4PSI2MCIgeT0iMzQwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjkwIiByeD0iMTYiIGZpbGw9IiNkYmRjZGYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MiAzNTIpIHNjYWxlKDIuOCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQgMTBoMTZ2MTBINHogTTMgN2gxOHYzSDN6IE0xMiA3djEzIE0xMiA3Yy0yLTQtNi0zLTUgMCBNMTIgN2MyLTQgNi0zIDUgMCIvPjwvZz48cmVjdCB4PSIyMDAiIHk9IjM2NSIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiNlMmUzZTUiLz48cmVjdCB4PSIyMDAiIHk9IjM5MCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNlMmUzZTUiLz48L3N2Zz4=" alt="Shelves of handmade goods" class="w-full h-auto rounded-3xl border border-line shadow-soft" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2.5">Team</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-2">The people behind Loopcraft</h2>
+        <p class="text-base text-muted">Sample names and roles. Replace with your team.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="bg-white border border-line rounded-2xl p-6 hover:shadow-soft transition-all reveal">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBvcnRyYWl0IHBsYWNlaG9sZGVyIFAiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjYwIiBmaWxsPSIjYmNiZWMzIi8+PHBhdGggZD0iTTE4IDEyMGMzLTI2IDIwLTM4IDQyLTM4czM5IDEyIDQyIDM4eiIgZmlsbD0iIzExMTgyNyIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIyIiBmaWxsPSIjRThCNzk2Ii8+PHBhdGggZD0iTTM4IDQ4YzAtMTYgMTAtMjQgMjItMjRzMjQgOCAyMiAyNmMtNC04LTEwLTEyLTIyLTEycy0xOCA0LTIyIDEweiIgZmlsbD0iIzJCMjExOCIvPjwvc3ZnPg==" alt="Portrait placeholder for Nora Lindqvist" class="w-20 h-20 rounded-full mb-4 ring-4 ring-gray-100" loading="lazy">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold mb-2.5">Founder</span>
+          <h3 class="text-lg font-extrabold text-ink">Nora Lindqvist</h3>
+          <p class="text-sm text-muted mt-1">Chooses every product personally.</p>
+        </article>
+        <article class="bg-white border border-line rounded-2xl p-6 hover:shadow-soft transition-all reveal">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBvcnRyYWl0IHBsYWNlaG9sZGVyIFAiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjYwIiBmaWxsPSIjZmNjOWQyIi8+PHBhdGggZD0iTTE4IDEyMGMzLTI2IDIwLTM4IDQyLTM4czM5IDEyIDQyIDM4eiIgZmlsbD0iI0Y0M0Y1RSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIyIiBmaWxsPSIjQzk4QjYzIi8+PHBhdGggZD0iTTM4IDQ4YzAtMTYgMTAtMjQgMjItMjRzMjQgOCAyMiAyNmMtNC04LTEwLTEyLTIyLTEycy0xOCA0LTIyIDEweiIgZmlsbD0iIzVBM0EyMiIvPjwvc3ZnPg==" alt="Portrait placeholder for Theo Baptiste" class="w-20 h-20 rounded-full mb-4 ring-4 ring-rose-50" loading="lazy">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold mb-2.5">Head of sourcing</span>
+          <h3 class="text-lg font-extrabold text-ink">Theo Baptiste</h3>
+          <p class="text-sm text-muted mt-1">Visits every workshop.</p>
+        </article>
+        <article class="bg-white border border-line rounded-2xl p-6 hover:shadow-soft transition-all reveal">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBvcnRyYWl0IHBsYWNlaG9sZGVyIFAiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjYwIiBmaWxsPSIjYmNiZWMzIi8+PHBhdGggZD0iTTE4IDEyMGMzLTI2IDIwLTM4IDQyLTM4czM5IDEyIDQyIDM4eiIgZmlsbD0iIzExMTgyNyIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIyIiBmaWxsPSIjRjJDQkFGIi8+PHBhdGggZD0iTTM4IDQ4YzAtMTYgMTAtMjQgMjItMjRzMjQgOCAyMiAyNmMtNC04LTEwLTEyLTIyLTEycy0xOCA0LTIyIDEweiIgZmlsbD0iIzFCMUIxQiIvPjwvc3ZnPg==" alt="Portrait placeholder for Aisha Karim" class="w-20 h-20 rounded-full mb-4 ring-4 ring-gray-100" loading="lazy">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold mb-2.5">Customer care</span>
+          <h3 class="text-lg font-extrabold text-ink">Aisha Karim</h3>
+          <p class="text-sm text-muted mt-1">Replies to every message.</p>
+        </article>
+        <article class="bg-white border border-line rounded-2xl p-6 hover:shadow-soft transition-all reveal">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBvcnRyYWl0IHBsYWNlaG9sZGVyIFAiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjYwIiBmaWxsPSIjYmNiZWMzIi8+PHBhdGggZD0iTTE4IDEyMGMzLTI2IDIwLTM4IDQyLTM4czM5IDEyIDQyIDM4eiIgZmlsbD0iIzExMTgyNyIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIyIiBmaWxsPSIjOEQ1QTNCIi8+PHBhdGggZD0iTTM4IDQ4YzAtMTYgMTAtMjQgMjItMjRzMjQgOCAyMiAyNmMtNC04LTEwLTEyLTIyLTEycy0xOCA0LTIyIDEweiIgZmlsbD0iIzdBNEIyQSIvPjwvc3ZnPg==" alt="Portrait placeholder for Ben Okoye" class="w-20 h-20 rounded-full mb-4 ring-4 ring-gray-100" loading="lazy">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold mb-2.5">Packing and dispatch</span>
+          <h3 class="text-lg font-extrabold text-ink">Ben Okoye</h3>
+          <p class="text-sm text-muted mt-1">Wraps every order by hand.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal Section -->
+  <section class="py-20 lg:py-24 bg-gray-100/70 border-y border-line/70" id="journal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2.5">Stories</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">From the journal</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-white border border-line rounded-2xl p-7 flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-accent mb-3">Journal</div>
+          <h3 class="text-xl font-extrabold text-ink mb-2">How to care for linen</h3>
+          <p class="text-sm text-muted mb-6">Wash, dry and store it so it softens with age.</p>
+          <button type="button" data-article="linen" class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-ink hover:text-accent transition-colors w-fit">
+            Read article
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+        <article class="bg-white border border-line rounded-2xl p-7 flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-accent mb-3">Makers</div>
+          <h3 class="text-xl font-extrabold text-ink mb-2">Inside the ceramics studio</h3>
+          <p class="text-sm text-muted mb-6">From wheel to kiln, a day with our potters.</p>
+          <button type="button" data-article="ceramics" class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-ink hover:text-accent transition-colors w-fit">
+            Read article
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+        <article class="bg-white border border-line rounded-2xl p-7 flex flex-col hover:shadow-lift hover:-translate-y-1 transition-all duration-300 reveal">
+          <div class="text-xs font-extrabold uppercase tracking-[0.12em] text-accent mb-3">Guide</div>
+          <h3 class="text-xl font-extrabold text-ink mb-2">A calmer home in five simple swaps</h3>
+          <p class="text-sm text-muted mb-6">Small changes that make daily routines easier.</p>
+          <button type="button" data-article="swaps" class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-ink hover:text-accent transition-colors w-fit">
+            Read article
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"/></svg>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipping & Returns FAQ -->
+  <section class="py-20 lg:py-24" id="shipping">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 reveal">
+        <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2.5">Delivery</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Shipping and returns</h2>
+      </div>
+      <div class="space-y-3 faq-item reveal">
+        <details class="group bg-white border border-line rounded-2xl px-6 transition-shadow open:shadow-soft">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer font-bold text-ink text-base">
+            <span>How long does delivery take?</span>
+            <span class="faq-plus text-2xl font-light text-muted leading-none">+</span>
+          </summary>
+          <p class="text-muted text-sm leading-relaxed pb-5">Orders ship within two working days and arrive in three to five. [Update for your carriers.]</p>
+        </details>
+        <details class="group bg-white border border-line rounded-2xl px-6 transition-shadow open:shadow-soft">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer font-bold text-ink text-base">
+            <span>How much does shipping cost?</span>
+            <span class="faq-plus text-2xl font-light text-muted leading-none">+</span>
+          </summary>
+          <p class="text-muted text-sm leading-relaxed pb-5">Free over $75. Otherwise a flat rate of $8.</p>
+        </details>
+        <details class="group bg-white border border-line rounded-2xl px-6 transition-shadow open:shadow-soft">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer font-bold text-ink text-base">
+            <span>How do I return something?</span>
+            <span class="faq-plus text-2xl font-light text-muted leading-none">+</span>
+          </summary>
+          <p class="text-muted text-sm leading-relaxed pb-5">Start a return within 30 days of delivery and we will email a prepaid label.</p>
+        </details>
+        <details class="group bg-white border border-line rounded-2xl px-6 transition-shadow open:shadow-soft">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer font-bold text-ink text-base">
+            <span>Can I track my order?</span>
+            <span class="faq-plus text-2xl font-light text-muted leading-none">+</span>
+          </summary>
+          <p class="text-muted text-sm leading-relaxed pb-5">Yes. You will receive a tracking link as soon as your order ships.</p>
+        </details>
+        <details class="group bg-white border border-line rounded-2xl px-6 transition-shadow open:shadow-soft">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer font-bold text-ink text-base">
+            <span>Do you ship internationally?</span>
+            <span class="faq-plus text-2xl font-light text-muted leading-none">+</span>
+          </summary>
+          <p class="text-muted text-sm leading-relaxed pb-5">[Describe your international shipping options.]</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-20 lg:py-24 bg-gray-100/70 border-y border-line/70" id="contact">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2.5">Contact</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-2">We are here to help</h2>
+        <p class="text-base text-muted">Questions about an order, a product or a return? Send us a message.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Form Card -->
+        <div class="lg:col-span-7 bg-white border border-line rounded-3xl p-6 sm:p-8 shadow-soft reveal">
+          <form class="grid grid-cols-1 sm:grid-cols-2 gap-5" data-form novalidate>
+            <div class="flex flex-col gap-1.5">
+              <label for="s-name" class="text-sm font-bold text-ink">Your name <span class="text-accent">*</span></label>
+              <input id="s-name" name="name" type="text" required autocomplete="name" class="h-12 px-4 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink">
+              <span class="err text-xs text-red-600 min-h-[1rem]"></span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="s-email" class="text-sm font-bold text-ink">Email <span class="text-accent">*</span></label>
+              <input id="s-email" name="email" type="email" required autocomplete="email" class="h-12 px-4 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink">
+              <span class="err text-xs text-red-600 min-h-[1rem]"></span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="s-order" class="text-sm font-bold text-ink">Order number (optional)</label>
+              <input id="s-order" name="order" type="text" autocomplete="off" class="h-12 px-4 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink">
+              <span class="err text-xs text-red-600 min-h-[1rem]"></span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="s-topic" class="text-sm font-bold text-ink">Topic <span class="text-accent">*</span></label>
+              <select id="s-topic" name="topic" required class="h-12 px-4 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink">
+                <option value="">Choose...</option>
+                <option>Order question</option>
+                <option>Return</option>
+                <option>Product question</option>
+                <option>Wholesale</option>
+                <option>Other</option>
+              </select>
+              <span class="err text-xs text-red-600 min-h-[1rem]"></span>
+            </div>
+            <div class="sm:col-span-2 flex flex-col gap-1.5">
+              <label for="s-msg" class="text-sm font-bold text-ink">Message</label>
+              <textarea id="s-msg" name="msg" rows="4" placeholder="How can we help?" class="p-4 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink resize-y"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full sm:w-auto h-12 px-8 rounded-xl bg-ink text-white font-bold text-sm hover:bg-gray-800 transition-colors">
+                Send message
+              </button>
+            </div>
+            <div class="form-status sm:col-span-2 hidden p-4 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-sm font-semibold" role="status"></div>
+            <p class="sm:col-span-2 text-xs text-muted">We use these details only to answer your message.</p>
+          </form>
+        </div>
+
+        <!-- Store Info + Map -->
+        <div class="lg:col-span-5 reveal">
+          <h3 class="text-2xl font-extrabold text-ink mb-5">Visit or call</h3>
+          <ul class="space-y-4 mb-6">
+            <li class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-line flex items-center justify-center text-ink shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z M12 7v5l3 2"/></svg>
+              </div>
+              <div>
+                <div class="font-bold text-ink text-sm">Hours</div>
+                <div class="text-muted text-sm">Mon to Fri, 9:00 to 17:00</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-line flex items-center justify-center text-ink shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/></svg>
+              </div>
+              <div>
+                <div class="font-bold text-ink text-sm">shop@loopcraft.example</div>
+                <div class="text-muted text-sm">Customer care</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-line flex items-center justify-center text-ink shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12a4 4 0 100-8 4 4 0 000 8z M4 21a8 8 0 0116 0"/></svg>
+              </div>
+              <div>
+                <div class="font-bold text-ink text-sm">+1 (555) 010-5090</div>
+                <div class="text-muted text-sm">Phone</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-line flex items-center justify-center text-ink shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z M12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>
+              </div>
+              <div>
+                <div class="font-bold text-ink text-sm">Studio</div>
+                <div class="text-muted text-sm">[YOUR ADDRESS], [CITY]</div>
+              </div>
+            </li>
+          </ul>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1hcCBzaG93aW5nIHRoZSBvZmZpY2UgbG9jYXRpb24iPjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iNDIwIiByeD0iMjQiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIzMCIgeT0iNDAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNTAiIHk9IjI1MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjEwMCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iMTMwIiB5PSI3MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjExMCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iMTQ1IiB5PSIyNzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4NSIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iMjMwIiB5PSI0MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjEzMCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iMjQwIiB5PSIyNTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iMzMwIiB5PSI3MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjkwIiByeD0iOCIgZmlsbD0iI2UyZTNlNSIgb3BhY2l0eT0iLjciLz48cmVjdCB4PSIzMzUiIHk9IjI3MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjEwMCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNDMwIiB5PSI0MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjExMCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNDMwIiB5PSIyNTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4NSIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNTMwIiB5PSI3MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjEzMCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNTI1IiB5PSIyNzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNlMmUzZTUiIG9wYWNpdHk9Ii43Ii8+PHBhdGggZD0iTTAgMjAwSDY0ME0zMjAgMFY0MjBNMCAxMjBMNjQwIDMwMCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjE2Ii8+PHBhdGggZD0iTTAgMzMwUTIwMCAyNjAgMzQwIDMwMFQ2NDAgMjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGNDNGNUUiIHN0cm9rZS1vcGFjaXR5PSIuMzUiIHN0cm9rZS13aWR0aD0iMjIiLz48ZWxsaXBzZSBjeD0iMzIwIiBjeT0iMjU4IiByeD0iMjYiIHJ5PSI5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMTgiLz48cGF0aCBkPSJNMzIwIDI1MGMtNDAtNDQtNTItNjQtNTItODhhNTIgNTIgMCAwMTEwNCAwYzAgMjQtMTIgNDQtNTIgODh6IiBmaWxsPSIjMTExODI3Ii8+PGNpcmNsZSBjeD0iMzIwIiBjeT0iMTYyIiByPSIyMCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==" alt="Map showing the office location" class="w-full h-auto rounded-2xl border border-line shadow-sm" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy -->
+  <section class="py-16 lg:py-20" id="privacy">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2">Legal</div>
+      <h2 class="text-3xl font-extrabold tracking-tight text-ink mb-2">Privacy policy</h2>
+      <p class="text-muted mb-6">How we handle personal information.</p>
+      <div class="bg-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-ink mb-8">Template, not legal advice. Have it reviewed before launch.</div>
+      <div class="space-y-6 text-sm text-muted leading-relaxed">
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Information we collect</h3>
+          <p>We collect the details you give us through forms (such as your name, email and message) and basic usage data that helps us keep the site running. [Describe exactly what your site collects.]</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">How we use it</h3>
+          <p>We use your information to respond to you, provide our services and improve the site. We do not sell personal information. [Confirm for your business.]</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Cookies and analytics</h3>
+          <p>This template sets no tracking cookies. If you add analytics, advertising or chat tools, list them here and add a consent banner where the law requires it.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Your rights</h3>
+          <p>Depending on where you live, you may have the right to access, correct or delete your data. Contact us using the details in the footer.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Contact</h3>
+          <p>Questions about this policy? Email the address in the footer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms of Use -->
+  <section class="py-16 lg:py-20 bg-gray-100/70 border-t border-line/70" id="terms">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2">Legal</div>
+      <h2 class="text-3xl font-extrabold tracking-tight text-ink mb-2">Terms of use</h2>
+      <p class="text-muted mb-6">The basic rules for using this website.</p>
+      <div class="bg-white border border-line rounded-xl px-4 py-3 text-sm font-medium text-ink mb-8">Template, not legal advice. Have it reviewed before launch.</div>
+      <div class="space-y-6 text-sm text-muted leading-relaxed">
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Using this site</h3>
+          <p>By using this website you agree to these terms. If you do not agree, please do not use it.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Content</h3>
+          <p>All text, images and designs are owned by us or used with permission. Please do not copy them without asking. [Update ownership details.]</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">No guarantees</h3>
+          <p>Information on this site is general and may change. [Add the disclaimers your industry requires.]</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Limits of liability</h3>
+          <p>To the extent allowed by law, we are not liable for losses arising from use of this site. [Have a lawyer review this section.]</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink mb-1.5">Changes</h3>
+          <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-white border-t border-line pt-16 pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-line">
+      <div>
+        <a href="#home" class="inline-flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-ink">
+          <span class="w-8 h-8 rounded-xl bg-ink flex items-center justify-center">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+          </span>
+          Loopcraft
+        </a>
+        <p class="text-sm text-muted mt-4 max-w-xs leading-relaxed">
+          Considered essentials for home and wardrobe, delivered to your door.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-extrabold text-ink mb-3">Explore</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li><a href="#shop" class="hover:text-ink transition-colors">Shop</a></li>
+          <li><a href="#about" class="hover:text-ink transition-colors">Our story</a></li>
+          <li><a href="#journal" class="hover:text-ink transition-colors">Journal</a></li>
+          <li><a href="#shipping" class="hover:text-ink transition-colors">Shipping</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-extrabold text-ink mb-3">Company</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li><a href="#about" class="hover:text-ink transition-colors">About</a></li>
+          <li><a href="#contact" class="hover:text-ink transition-colors">Contact</a></li>
+          <li><a href="#privacy" class="hover:text-ink transition-colors">Privacy</a></li>
+          <li><a href="#terms" class="hover:text-ink transition-colors">Terms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-extrabold text-ink mb-3">Contact</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li><a href="mailto:shop@loopcraft.example" class="hover:text-ink transition-colors">shop@loopcraft.example</a></li>
+          <li><a href="tel:+15550105090" class="hover:text-ink transition-colors">+1 (555) 010-5090</a></li>
+          <li>[YOUR ADDRESS], [CITY]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-muted">
+      <span>&copy; <span data-year>2026</span> Loopcraft. All rights reserved.</span>
+      <span>Placeholder content: replace before launch.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Backdrop Scrim -->
+<div id="scrim" class="fixed inset-0 bg-ink/45 backdrop-blur-[2px] z-50 hidden transition-opacity"></div>
+
+<!-- Slide-Over Cart Drawer -->
+<aside id="cart" aria-hidden="true" aria-label="Shopping cart" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-line z-[60] flex flex-col transform translate-x-full transition-transform duration-300 ease-out shadow-modal">
+  <div class="px-6 py-5 border-b border-line flex items-center justify-between">
+    <h2 class="text-xl font-extrabold text-ink">Your cart</h2>
+    <button type="button" data-close-cart class="h-9 px-3.5 rounded-xl border border-line text-sm font-bold text-ink hover:bg-gray-100 transition-colors">Close</button>
+  </div>
+
+  <!-- Free Shipping Progress Bar -->
+  <div class="px-6 py-3.5 bg-gray-50 border-b border-line">
+    <p id="shipping-progress-text" class="text-xs font-semibold text-ink mb-2">Add $75.00 more for free shipping!</p>
+    <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+      <div id="shipping-progress-bar" class="h-full bg-accent rounded-full transition-all duration-500" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- Cart Body -->
+  <div id="cart-body" class="flex-1 overflow-y-auto px-6 py-2"></div>
+
+  <!-- Cart Footer -->
+  <div class="px-6 py-5 border-t border-line bg-white space-y-4">
+    <div class="flex items-center justify-between text-base font-extrabold text-ink">
+      <span>Subtotal</span>
+      <span id="cart-total">$0.00</span>
+    </div>
+    <button type="button" id="checkout-btn" class="w-full h-12 rounded-xl bg-ink text-white font-bold text-sm hover:bg-gray-800 transition-colors">
+      Checkout
+    </button>
+  </div>
+</aside>
+
+<!-- Product Quick-View Modal -->
+<div id="quickview-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+  <div class="bg-white rounded-3xl border border-line shadow-modal w-full max-w-2xl overflow-hidden grid sm:grid-cols-2 relative">
+    <button type="button" data-close-modal aria-label="Close quick view" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 border border-line flex items-center justify-center text-ink hover:bg-gray-100">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="bg-gray-100 flex items-center justify-center">
+      <img id="qv-img" src="" alt="" class="w-full h-full object-cover aspect-square">
+    </div>
+    <div class="p-6 sm:p-8 flex flex-col">
+      <span id="qv-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-ink text-xs font-bold w-fit mb-3"></span>
+      <h3 id="qv-title" class="text-2xl font-extrabold text-ink mb-2"></h3>
+      <p id="qv-price" class="text-xl font-extrabold text-accent mb-4"></p>
+      <p id="qv-desc" class="text-sm text-muted leading-relaxed mb-6"></p>
+      <div class="mt-auto space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="text-sm font-bold text-ink">Qty</span>
+          <div class="inline-flex items-center border border-line rounded-xl overflow-hidden">
+            <button type="button" id="qv-dec" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 font-bold">−</button>
+            <span id="qv-qty" class="w-10 text-center text-sm font-extrabold">1</span>
+            <button type="button" id="qv-inc" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 font-bold">+</button>
+          </div>
+        </div>
+        <button type="button" id="qv-add" class="w-full h-12 rounded-xl bg-ink text-white font-bold text-sm hover:bg-accent transition-colors">
+          Add to cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Journal Reader Modal -->
+<div id="article-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="art-title">
+  <div class="bg-white rounded-3xl border border-line shadow-modal w-full max-w-xl p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto">
+    <button type="button" data-close-modal aria-label="Close article" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-ink hover:bg-gray-200">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="art-kicker" class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent mb-2"></div>
+    <h3 id="art-title" class="text-2xl sm:text-3xl font-extrabold text-ink mb-4 pr-8"></h3>
+    <div id="art-body" class="space-y-4 text-sm sm:text-base text-muted leading-relaxed"></div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-ink text-white px-5 py-3 rounded-full shadow-lift text-sm font-semibold flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-2" role="status" aria-live="polite">
+  <span class="w-2 h-2 rounded-full bg-accent"></span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- Back to Top Button -->
+<button type="button" id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-white border border-line text-ink shadow-soft flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-ink hover:text-white">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+(function() {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  // Year
+  $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+  // Toast helper
+  let toastTimer;
+  function showToast(msg) {
+    const toast = $('#toast');
+    $('#toast-msg').textContent = msg;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+    }, 2600);
+  }
+
+  // Mobile Navigation
+  const navToggle = $('#nav-toggle');
+  const mobileNav = $('#mobile-nav');
+  const iconOpen = $('#nav-icon-open');
+  const iconClose = $('#nav-icon-close');
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      const open = !mobileNav.classList.contains('hidden');
+      mobileNav.classList.toggle('hidden', open);
+      iconOpen.classList.toggle('hidden', !open);
+      iconClose.classList.toggle('hidden', open);
+      navToggle.setAttribute('aria-expanded', String(!open));
+    });
+    $$('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Scroll Reveal Observer
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revObserver.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // Active Nav Spy
+  const sectionIds = ['shop', 'about', 'shipping', 'contact'];
+  const navLinks = {};
+  sectionIds.forEach(id => {
+    const el = document.querySelector(`.nav-link[href="#${id}"]`);
+    if (el) navLinks[id] = el;
+  });
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          Object.values(navLinks).forEach(l => l.removeAttribute('aria-current'));
+          if (navLinks[entry.target.id]) navLinks[entry.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sectionIds.forEach(id => {
+      const s = document.getElementById(id);
+      if (s) spy.observe(s);
+    });
+  }
+
+  // Back to Top Button
+  const btt = $('#back-to-top');
+  window.addEventListener('scroll', () => {
+    const show = window.scrollY > 500;
+    btt.classList.toggle('opacity-0', !show);
+    btt.classList.toggle('pointer-events-none', !show);
+  });
+  btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Filter & Search
+  const filterGroup = $('#shop-filter-group');
+  if (filterGroup) {
+    const chips = $$('.chip', filterGroup);
+    const searchInput = $('[data-search]', filterGroup);
+    const products = $$('.product', filterGroup);
+    const emptyState = $('#empty-state');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      let count = 0;
+      products.forEach(item => {
+        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const matchText = !q || item.dataset.text.toLowerCase().includes(q);
+        const visible = matchCat && matchText;
+        item.classList.toggle('hidden', !visible);
+        if (visible) count++;
+      });
+      emptyState.classList.toggle('hidden', count > 0);
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeCat = chip.dataset.cat;
+        chips.forEach(c => {
+          const isActive = c === chip;
+          c.setAttribute('aria-pressed', String(isActive));
+          c.className = isActive
+            ? 'chip h-10 px-5 rounded-full text-sm font-semibold border border-ink bg-ink text-white transition-all'
+            : 'chip h-10 px-5 rounded-full text-sm font-semibold border border-line bg-white text-ink hover:border-ink/50 transition-all';
+        });
+        applyFilter();
+      });
+    });
+    searchInput.addEventListener('input', applyFilter);
+  }
+
+  // Cart System
+  const FREE_SHIP_THRESHOLD = 75;
+  const CART_KEY = 'cart-loopcraft';
+  let cartItems = {};
+  try { cartItems = JSON.parse(localStorage.getItem(CART_KEY) || '{}'); } catch (e) {}
+
+  const cartDrawer = $('#cart');
+  const scrim = $('#scrim');
+  const cartBody = $('#cart-body');
+  const cartTotal = $('#cart-total');
+  const cartBadges = $$('.cart-count');
+  const progressBar = $('#shipping-progress-bar');
+  const progressText = $('#shipping-progress-text');
+
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cartItems)); } catch (e) {}
+  }
+  function fmt(n) { return '$' + n.toFixed(2); }
+
+  function renderCart() {
+    const ids = Object.keys(cartItems);
+    let subtotal = 0;
+    let totalQty = 0;
+    cartBody.innerHTML = '';
+
+    if (!ids.length) {
+      cartBody.innerHTML = '<div class="py-16 text-center text-muted text-sm font-medium">Your cart is empty.</div>';
+    } else {
+      ids.forEach(id => {
+        const it = cartItems[id];
+        subtotal += it.price * it.qty;
+        totalQty += it.qty;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-4 py-4 border-b border-line';
+        row.innerHTML = `
+          <img src="${it.img}" alt="" class="w-16 h-16 rounded-xl object-cover bg-gray-100 shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm text-ink truncate">${it.name}</div>
+            <div class="text-xs font-semibold text-muted mt-0.5">${fmt(it.price)}</div>
+            <div class="inline-flex items-center gap-2 mt-2">
+              <button type="button" data-dec="${id}" aria-label="Decrease quantity" class="w-7 h-7 rounded-lg border border-line bg-white text-ink font-bold hover:bg-gray-100">−</button>
+              <span class="text-xs font-extrabold w-5 text-center">${it.qty}</span>
+              <button type="button" data-inc="${id}" aria-label="Increase quantity" class="w-7 h-7 rounded-lg border border-line bg-white text-ink font-bold hover:bg-gray-100">+</button>
+            </div>
+          </div>
+          <button type="button" data-rem="${id}" aria-label="Remove item" class="text-xs font-bold text-muted hover:text-accent px-2 py-1">Remove</button>
+        `;
+        cartBody.appendChild(row);
+      });
+
+      $$('[data-dec]', cartBody).forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.dec;
+        cartItems[id].qty--;
+        if (cartItems[id].qty <= 0) delete cartItems[id];
+        saveCart(); renderCart();
+      }));
+      $$('[data-inc]', cartBody).forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.inc;
+        cartItems[id].qty++;
+        saveCart(); renderCart();
+      }));
+      $$('[data-rem]', cartBody).forEach(b => b.addEventListener('click', () => {
+        delete cartItems[b.dataset.rem];
+        saveCart(); renderCart();
+      }));
+    }
+
+    cartTotal.textContent = fmt(subtotal);
+    cartBadges.forEach(b => b.textContent = totalQty);
+
+    const pct = Math.min(100, (subtotal / FREE_SHIP_THRESHOLD) * 100);
+    progressBar.style.width = pct + '%';
+    if (subtotal >= FREE_SHIP_THRESHOLD) {
+      progressText.innerHTML = 'You have unlocked <span class="text-accent font-extrabold">free shipping!</span>';
+    } else {
+      progressText.textContent = `Add ${fmt(FREE_SHIP_THRESHOLD - subtotal)} more for free shipping!`;
+    }
+  }
+
+  function openCart(open) {
+    cartDrawer.classList.toggle('translate-x-full', !open);
+    scrim.classList.toggle('hidden', !open);
+    cartDrawer.setAttribute('aria-hidden', String(!open));
+  }
+
+  function addItem(productEl, qty = 1) {
+    const id = productEl.dataset.id;
+    const name = productEl.dataset.name;
+    const price = parseFloat(productEl.dataset.price);
+    const img = $('img', productEl).src;
+    if (cartItems[id]) cartItems[id].qty += qty;
+    else cartItems[id] = { name, price, img, qty };
+    saveCart();
+    renderCart();
+    showToast(`Added ${name} to cart`);
+  }
+
+  $$('[data-open-cart]').forEach(b => b.addEventListener('click', () => openCart(true)));
+  $('[data-close-cart]').addEventListener('click', () => openCart(false));
+  $$('[data-add]').forEach(b => b.addEventListener('click', () => {
+    addItem(b.closest('.product'), 1);
+    openCart(true);
+  }));
+  $('#checkout-btn').addEventListener('click', () => {
+    if (!Object.keys(cartItems).length) {
+      showToast('Your cart is empty.');
+      return;
+    }
+    openCart(false);
+    showToast('Demo checkout: connect Stripe or Shopify here.');
+  });
+
+  // Modals (Quick View & Article Reader)
+  const qvModal = $('#quickview-modal');
+  const artModal = $('#article-modal');
+  let activeQvProduct = null;
+  let qvQty = 1;
+
+  function closeAllModals() {
+    openCart(false);
+    qvModal.classList.add('hidden');
+    qvModal.classList.remove('flex');
+    artModal.classList.add('hidden');
+    artModal.classList.remove('flex');
+    scrim.classList.add('hidden');
+  }
+
+  scrim.addEventListener('click', closeAllModals);
+  $$('[data-close-modal]').forEach(b => b.addEventListener('click', closeAllModals));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+
+  $$('[data-quickview]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.closest('.product');
+      activeQvProduct = p;
+      qvQty = 1;
+      $('#qv-img').src = $('img', p).src;
+      $('#qv-img').alt = p.dataset.name;
+      $('#qv-cat').textContent = p.dataset.catLabel;
+      $('#qv-title').textContent = p.dataset.name;
+      $('#qv-price').textContent = '$' + p.dataset.price;
+      $('#qv-desc').textContent = p.dataset.desc;
+      $('#qv-qty').textContent = '1';
+      scrim.classList.remove('hidden');
+      qvModal.classList.remove('hidden');
+      qvModal.classList.add('flex');
+    });
+  });
+
+  $('#qv-dec').addEventListener('click', () => {
+    if (qvQty > 1) { qvQty--; $('#qv-qty').textContent = qvQty; }
+  });
+  $('#qv-inc').addEventListener('click', () => {
+    qvQty++; $('#qv-qty').textContent = qvQty;
+  });
+  $('#qv-add').addEventListener('click', () => {
+    if (!activeQvProduct) return;
+    addItem(activeQvProduct, qvQty);
+    closeAllModals();
+    openCart(true);
+  });
+
+  // Journal Articles Data
+  const articles = {
+    linen: {
+      kicker: 'Journal',
+      title: 'How to care for linen',
+      paragraphs: [
+        'Good linen is built for decades, not seasons. Wash it in cool or lukewarm water with a mild liquid detergent, and skip fabric softeners—they coat the natural flax fibers.',
+        'Line-drying in gentle shade preserves the crisp handfeel and keeps wrinkles soft and relaxed. If you prefer a smoother finish, steam or press while the fabric is still slightly damp.',
+        'Store folded linen in a cool, breathable cupboard rather than plastic bags so the fibers can breathe and soften naturally with every year of use.'
+      ]
+    },
+    ceramics: {
+      kicker: 'Makers',
+      title: 'Inside the ceramics studio',
+      paragraphs: [
+        'Every stoneware mug begins as a measured wedge of speckled clay, centered by hand on the wheel at dawn before the studio fills with morning light.',
+        'After trimming and a slow air-dry, each piece is bisque-fired, dipped in our matte mineral glaze, and returned to the kiln at over 1,200°C for a durable, dishwasher-safe finish.',
+        'The subtle variations in rim thickness and glaze pooling are what make each piece unmistakably handmade.'
+      ]
+    },
+    swaps: {
+      kicker: 'Guide',
+      title: 'A calmer home in five simple swaps',
+      paragraphs: [
+        'Start at the entryway with a durable canvas tote that replaces single-use bags. Keep a refillable steel bottle by the door so daily hydration becomes effortless.',
+        'In the living space, swap harsh overhead glare for a warm table lamp with a braided cord, and trade synthetic scents for a slow-burning soy candle with clean woody notes.',
+        'Finally, bring tactile calm to your desk with a lay-flat linen notebook—fewer open tabs, clearer thoughts.'
+      ]
+    }
+  };
+
+  $$('[data-article]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = articles[btn.dataset.article];
+      if (!data) return;
+      $('#art-kicker').textContent = data.kicker;
+      $('#art-title').textContent = data.title;
+      $('#art-body').innerHTML = data.paragraphs.map(t => `<p>${t}</p>`).join('');
+      scrim.classList.remove('hidden');
+      artModal.classList.remove('hidden');
+      artModal.classList.add('flex');
+    });
+  });
+
+  // Contact Form Validation
+  $$('form[data-form]').forEach(form => {
+    const status = $('.form-status', form);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+      let firstInvalid = null;
+      $$('[required]', form).forEach(input => {
+        const err = input.parentNode.querySelector('.err');
+        const bad = !input.value.trim() || (input.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value));
+        input.setAttribute('aria-invalid', String(bad));
+        input.classList.toggle('border-red-500', bad);
+        if (err) err.textContent = bad ? (input.type === 'email' ? 'Enter a valid email address.' : 'This field is required.') : '';
+        if (bad) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = input;
+        }
+      });
+      if (!valid) { firstInvalid.focus(); return; }
+      status.classList.remove('hidden');
+      status.textContent = 'Thanks! We will reply within one working day.';
+      form.reset();
+      showToast('Message sent successfully.');
+    });
+  });
+
+  // Initial render
+  renderCart();
+})();
+</script>
+</body>
+</html>
